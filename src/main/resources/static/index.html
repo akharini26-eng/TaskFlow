@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>◆</span> TaskFlow
+        </div>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#task-section" class="nav-link">
+                <span>☑</span> My Tasks
+            </a>
+
+            <a href="#calendar-section" class="nav-link">
+                <span>▣</span> Calendar
+            </a>
+
+            <a href="#task-section" class="nav-link">
+                <span>★</span> Important
+            </a>
+
+            <a href="#task-section" class="nav-link">
+                <span>✓</span> Completed
+            </a>
+
+            <a href="#progress-section" class="nav-link">
+                <span>▥</span> Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-settings">
+
+            <p class="menu-heading">PREFERENCES</p>
+
+            <a href="#dashboard" class="nav-link">
+                <span>⚙</span> Settings
+            </a>
+
+        </div>
+
+        <!-- PROFILE AT BOTTOM -->
+        <div class="profile-section">
+
+            <div class="profile-avatar">H</div>
+
+            <div class="profile-details">
+                <h4>My Account</h4>
+                <p>Personal Workspace</p>
+            </div>
+
+            <span class="profile-menu">⋮</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your daily tasks efficiently.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">H</div>
+                <span>My Workspace</span>
+            </div>
+
+        </header>
+
+
+        <!-- CENTER + RIGHT LAYOUT -->
+        <div class="content-layout">
+
+
+            <!-- CENTER DASHBOARD -->
+            <div class="dashboard-center">
+
+                <!-- WELCOME SECTION -->
+                <section class="welcome-section">
+
+                    <div>
+                        <h2>Welcome Back! 👋</h2>
+                        <p>Let's make today productive.</p>
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+                <section class="stats">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon total-icon">▦</div>
+
+                        <h3>Total Tasks</h3>
+
+                        <p id="totalTasks">0</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon pending-icon">◷</div>
+
+                        <h3>Pending Tasks</h3>
+
+                        <p id="pendingTasks">0</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon completed-icon">✓</div>
+
+                        <h3>Completed Tasks</h3>
+
+                        <p id="completedTasks">0</p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROGRESS SECTION -->
+                <section class="progress-card" id="progress-section">
+
+                    <div class="progress-heading">
+
+                        <div>
+                            <h3>Overall Progress</h3>
+                            <p>Your task completion status</p>
+                        </div>
+
+                        <strong id="progressPercent">0%</strong>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill" id="progressBar"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- TASK SECTION -->
+                <section class="task-card" id="task-section">
+
+                    <div class="task-heading">
+
+                        <div>
+                            <h2>My Tasks</h2>
+                            <p>Organize and manage your activities.</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADD TASK -->
+                    <div class="input-area">
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="Enter a new task..."
+                        >
+
+                        <button id="addButton" class="add-btn">
+                            + Add Task
+                        </button>
+
+                    </div>
+
+
+                    <!-- TASK LIST -->
+                    <ul id="taskList"></ul>
+
+
+                    <!-- EMPTY MESSAGE -->
+                    <p id="emptyMessage" class="empty-message">
+                        No tasks yet. Add your first task!
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT SIDE CALENDAR -->
+            <aside class="calendar-panel" id="calendar-section">
+
+                <div class="calendar-header">
+
+                    <h2>Calendar</h2>
+
+                    <p>Manage your schedule</p>
+
+                </div>
+
+
+                <!-- CALENDAR -->
+                <div class="calendar-box">
+
+                    <div class="calendar-month">
+
+                        <button id="prevMonth" type="button">
+                            &lt;
+                        </button>
+
+                        <h3 id="monthYear"></h3>
+
+                        <button id="nextMonth" type="button">
+                            &gt;
+                        </button>
+
+                    </div>
+
+
+                    <!-- DATES GENERATED USING JAVASCRIPT -->
+                    <div class="calendar-grid" id="calendarDays">
+
+                    </div>
+
+                </div>
+
+
+                <!-- SELECTED DATE -->
+                <div class="selected-date-card">
+
+                    <h3>Selected Date</h3>
+
+                    <p id="selectedDate">
+                        Choose a date
+                    </p>
+
+                </div>
+
+                <!-- TODAY'S SCHEDULE -->
+                <div class="schedule-card">
+
+                    <div class="schedule-heading">
+                        <div>
+                            <h2>Today's Schedule</h2>
+                            <p>Your daily activities</p>
+                        </div>
+                        <span class="schedule-icon">▤</span>
+                    </div>
+
+                    <div class="schedule-list" id="scheduleList">
+
+                        <div class="schedule-item">
+                            <span class="schedule-dot blue-dot"></span>
+                            <div class="schedule-details">
+                                <h4>Study Java</h4>
+                                <p>Learn Spring Boot</p>
+                            </div>
+                            <span class="schedule-time">09:00 AM</span>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-dot green-dot"></span>
+                            <div class="schedule-details">
+                                <h4>Project Work</h4>
+                                <p>Work on TaskFlow</p>
+                            </div>
+                            <span class="schedule-time">11:00 AM</span>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-dot orange-dot"></span>
+                            <div class="schedule-details">
+                                <h4>Practice Coding</h4>
+                                <p>Java programming</p>
+                            </div>
+                            <span class="schedule-time">04:00 PM</span>
+                        </div>
+
+                    </div>
+
+                                        
+                    <div class="schedule-form" id="scheduleForm" style="display: none;">
+
+                        <input
+                            type="text"
+                            id="scheduleTitle"
+                            placeholder="Activity name"
+                        >
+
+                        <input
+                            type="text"
+                            id="scheduleDescription"
+                            placeholder="Description"
+                        >
+
+                        <label for="scheduleDate">Select Date</label>
+                        <input
+                            type="date"
+                            id="scheduleDate"
+                        >
+
+                        <label for="scheduleTime">Select Time</label>
+                        <input
+                            type="time"
+                            id="scheduleTime"
+                        >
+
+                        <button type="button" id="saveScheduleBtn">
+                            Save Schedule
+                        </button>
+
+                        <button type="button" id="cancelScheduleBtn">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <button class="add-schedule-btn" type="button" id="addScheduleBtn">
+                        + Add Schedule
+                    </button>
+
+
+                </div>
+
+
+            </aside>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            © 2026 TaskFlow. Stay organized and productive.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

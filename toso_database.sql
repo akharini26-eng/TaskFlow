@@ -1,0 +1,3 @@
+USE tododb;
+
+SHOW TABLES;
